@@ -16,22 +16,24 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Ishan Motghare | AI & Full-Stack Developer Portfolio",
+  title: "Ishan Motghare | Software Engineer & Full-Stack / AI Portfolio",
   description:
-    "Portfolio of Ishan Motghare — CS student & aspiring AI/Full-Stack Developer from India. Explore projects, skills, and journey through an immersive GBA-inspired developer world.",
+    "Portfolio of Ishan Motghare — B.Tech CSE student at JDCOEM, Nagpur & Software Engineer building React, Next.js, Python, AI/ML, and AWS Cloud projects.",
   keywords: [
     "Ishan Motghare",
+    "software engineer",
     "developer portfolio",
-    "AI developer",
-    "full stack developer",
-    "Java developer",
-    "CS student India",
-    "GBA portfolio",
+    "React developer",
+    "Next.js developer",
+    "Python FastAPI",
+    "AI ML developer",
+    "AWS cloud",
+    "JDCOEM Nagpur",
   ],
   authors: [{ name: "Ishan Motghare" }],
   openGraph: {
-    title: "Ishan Motghare | Developer Portfolio",
-    description: "AI & Full-Stack Developer — Enter the developer world.",
+    title: "Ishan Motghare | Software Engineer Portfolio",
+    description: "Software Engineer — Full-Stack Web, AI/ML, and AWS Cloud projects.",
     type: "website",
   },
 };

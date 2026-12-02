@@ -6,12 +6,12 @@ import { Menu, X, Zap, Briefcase } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const NAV_ITEMS = [
-  { gba: "HOME",    pro: "Home",    href: "#home",     icon: "🏠" },
-  { gba: "PROFILE", pro: "About",   href: "#about",    icon: "👤" },
-  { gba: "SKILLS",  pro: "Skills",  href: "#skills",   icon: "⚔️" },
-  { gba: "QUESTS",  pro: "Projects",href: "#projects", icon: "🗺️" },
-  { gba: "JOURNEY", pro: "Journey", href: "#timeline", icon: "📜" },
-  { gba: "CONTACT", pro: "Contact", href: "#contact",  icon: "💾" },
+  { gba: "HOME",    pro: "Home",     href: "#home",     icon: "🏠" },
+  { gba: "PROFILE", pro: "About",    href: "#about",    icon: "👤" },
+  { gba: "SKILLS",  pro: "Skills",   href: "#skills",   icon: "⚔️" },
+  { gba: "QUESTS",  pro: "Projects", href: "#projects", icon: "🗺️" },
+  { gba: "JOURNEY", pro: "Journey",  href: "#timeline", icon: "📜" },
+  { gba: "CONTACT", pro: "Contact",  href: "#contact",  icon: "💾" },
 ];
 
 export default function Navbar() {
@@ -27,7 +27,7 @@ export default function Navbar() {
       let current = "home";
       for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.href.slice(1));
-        if (el && el.getBoundingClientRect().top <= 120) current = item.href.slice(1);
+        if (el && el.getBoundingClientRect().top <= 140) current = item.href.slice(1);
       }
       setActive(current);
     };
@@ -47,12 +47,12 @@ export default function Navbar() {
       } : {}}
     >
       <div className="w-full px-6 sm:px-8">
-        <div className="flex items-center justify-between h-18" style={{ height: "72px" }}>
+        <div className="flex items-center justify-between h-[72px]">
 
           {/* Logo */}
           <a
             href="#home"
-            className={`font-pixel text-[11px] hover:opacity-80 transition-opacity tracking-wider flex-shrink-0 ${
+            className={`font-pixel text-xs sm:text-sm hover:opacity-80 transition-opacity tracking-wider flex-shrink-0 ${
               isPro ? "text-gba-text" : "text-gba-cyan glow-cyan"
             }`}
           >
@@ -60,7 +60,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop nav + toggle */}
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-1 lg:gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.slice(1);
               return (
@@ -68,28 +68,23 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   id={`nav-${item.gba.toLowerCase()}`}
-                  className={`font-pixel text-[7px] px-4 py-6 relative transition-colors duration-200 ${
+                  className={`font-pixel text-[9px] lg:text-[10px] px-3.5 py-2.5 relative transition-colors duration-200 ${
                     isActive
                       ? isPro ? "text-gba-purple" : "text-gba-cyan"
-                      : isPro ? "text-gba-text-dim hover:text-gba-text" : "text-gba-text-dim hover:text-gba-text"
+                      : "text-gba-text-dim hover:text-gba-text"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-x-1 inset-y-2 border"
+                      className="absolute inset-0 border"
                       style={isPro
-                        ? { background: "rgba(37,99,235,0.07)", borderColor: "rgba(37,99,235,0.2)" }
+                        ? { background: "rgba(37,99,235,0.07)", borderColor: "rgba(37,99,235,0.2)", borderRadius: "8px" }
                         : { background: "rgba(0,245,255,0.07)", borderColor: "rgba(0,245,255,0.25)" }}
                       transition={{ type: "spring", stiffness: 500, damping: 35 }}
                     />
                   )}
                   <span className="relative z-10">{isPro ? item.pro : item.gba}</span>
-                  {isActive && (
-                    <span className={`absolute bottom-2 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
-                      isPro ? "bg-gba-purple" : "bg-gba-cyan"
-                    }`} />
-                  )}
                 </a>
               );
             })}
@@ -98,17 +93,17 @@ export default function Navbar() {
             <button
               id="theme-toggle"
               onClick={toggleTheme}
-              className={`theme-toggle-btn ml-4 font-pixel text-[7px] ${isPro ? "pro-mode" : "gba-mode"}`}
+              className={`theme-toggle-btn ml-3 font-pixel text-[9px] lg:text-[10px] ${isPro ? "pro-mode" : "gba-mode"}`}
               title={isPro ? "Switch to GBA mode" : "Switch to Professional mode"}
             >
               {isPro ? (
                 <>
-                  <Zap size={11} className="flex-shrink-0" />
+                  <Zap size={13} className="flex-shrink-0" />
                   <span>GBA REALM</span>
                 </>
               ) : (
                 <>
-                  <Briefcase size={11} className="flex-shrink-0" />
+                  <Briefcase size={13} className="flex-shrink-0" />
                   <span>PRO REALM</span>
                 </>
               )}
@@ -117,25 +112,25 @@ export default function Navbar() {
 
           {/* Mobile right side */}
           <div className="md:hidden flex items-center gap-3">
-            {/* Mobile realm toggle (icon only) */}
             <button
               id="theme-toggle-mobile"
               onClick={toggleTheme}
               className={`theme-toggle-btn ${isPro ? "pro-mode" : "gba-mode"}`}
-              style={{ padding: "6px 10px", gap: "6px" }}
+              style={{ padding: "8px 12px", gap: "6px" }}
               title={isPro ? "Switch to GBA" : "Switch to Pro"}
             >
-              {isPro ? <Zap size={12} /> : <Briefcase size={12} />}
-              <span className="font-pixel text-[6px]">{isPro ? "GBA" : "PRO"}</span>
+              {isPro ? <Zap size={13} /> : <Briefcase size={13} />}
+              <span className="font-pixel text-[9px]">{isPro ? "GBA" : "PRO"}</span>
             </button>
 
             <button
-              className="text-gba-cyan p-2 border border-gba-border bg-gba-dark"
+              className="text-gba-cyan p-2.5 border border-gba-border bg-gba-dark"
+              style={{ borderRadius: isPro ? "8px" : "0" }}
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle mobile menu"
               id="mobile-menu-btn"
             >
-              {mobileOpen ? <X size={14} /> : <Menu size={14} />}
+              {mobileOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
           </div>
         </div>
@@ -148,7 +143,11 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            style={{ background: "rgba(10,10,15,0.97)", borderBottom: "1px solid var(--gba-border)" }}
+            style={
+              isPro
+                ? { background: "rgba(255,255,255,0.98)", borderBottom: "1px solid #cbd5e1" }
+                : { background: "rgba(10,10,15,0.97)", borderBottom: "1px solid var(--gba-border)" }
+            }
             className="md:hidden overflow-hidden"
           >
             <div className="px-6 py-4 flex flex-col gap-2">
@@ -160,12 +159,20 @@ export default function Navbar() {
                     href={item.href}
                     id={`mobile-nav-${item.gba.toLowerCase()}`}
                     onClick={() => setMobileOpen(false)}
-                    className={`font-pixel text-[8px] py-4 px-5 border flex items-center gap-4 transition-all ${
+                    className={`font-pixel text-[10px] py-3.5 px-4 border flex items-center gap-4 transition-all ${
                       isActive
-                        ? "text-gba-cyan border-gba-cyan/30"
+                        ? isPro ? "text-gba-purple border-blue-300" : "text-gba-cyan border-gba-cyan/30"
                         : "text-gba-text-dim border-transparent hover:text-gba-text hover:border-gba-border"
                     }`}
-                    style={isActive ? { background: "rgba(0,245,255,0.05)" } : {}}
+                    style={
+                      isActive
+                        ? isPro
+                          ? { background: "rgba(37,99,235,0.08)", borderRadius: "8px" }
+                          : { background: "rgba(0,245,255,0.05)" }
+                        : isPro
+                          ? { borderRadius: "8px" }
+                          : {}
+                    }
                   >
                     <span>{item.icon}</span>
                     <span>{isPro ? item.pro : item.gba}</span>

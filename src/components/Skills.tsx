@@ -11,17 +11,20 @@ interface Skill {
 }
 
 const SKILLS: Skill[] = [
-  { name:"Java",              icon:"☕", level:82, cat:"BACKEND",   desc:"OOP · Recursion · Basic DSA & Algorithms" },
-  { name:"JavaScript",        icon:"⚡", level:74, cat:"FRONTEND",  desc:"ES6+ · DOM Manipulation · Async/Await" },
-  { name:"HTML & CSS",        icon:"🎨", level:85, cat:"FRONTEND",  desc:"Semantic HTML5 · Flexbox · Grid · Responsive Design" },
-  { name:"React",             icon:"⚛️", level:65, cat:"FRONTEND",  desc:"Hooks · Components · State Management" },
-  { name:"Next.js",           icon:"▲",  level:60, cat:"FRONTEND",  desc:"App Router · SSR · File-based Routing" },
-  { name:"Node.js",           icon:"🟢", level:55, cat:"BACKEND",   desc:"REST APIs · Express · Server-side Basics" },
-  { name:"MySQL",             icon:"🐬", level:62, cat:"DATABASE",  desc:"SQL Queries · Joins · Relational DB Design" },
-  { name:"Git & GitHub",      icon:"🐙", level:80, cat:"TOOLS",    desc:"Version Control · Branching · Open Source" },
-  { name:"Android Dev",       icon:"📱", level:68, cat:"TOOLS",    desc:"Java + Android SDK · Retrofit · XML Layouts" },
-  { name:"Microsoft Office",  icon:"📊", level:85, cat:"TOOLS",    desc:"Word · Excel · PowerPoint — Professional Productivity" },
-  { name:"AI / ML Concepts",  icon:"🤖", level:50, cat:"AI/CLOUD", desc:"ML Basics · Neural Networks · Prompt Engineering" },
+  { name:"React.js",         icon:"⚛️", level:85, cat:"FRONTEND",  desc:"Hooks · TypeScript · Vite · Component Architecture" },
+  { name:"Next.js",          icon:"▲",  level:78, cat:"FRONTEND",  desc:"App Router · Static Export · SSR & Routing" },
+  { name:"JavaScript / TS",  icon:"⚡", level:84, cat:"FRONTEND",  desc:"ES6+ · TypeScript · Async APIs · Leaflet Maps" },
+  { name:"HTML5 & CSS3",     icon:"🎨", level:88, cat:"FRONTEND",  desc:"Tailwind CSS · Responsive Layouts · UI Design" },
+  { name:"Python",           icon:"🐍", level:80, cat:"BACKEND",   desc:"FastAPI · Scikit-learn · Data Pipelines & ML" },
+  { name:"Node.js",          icon:"🟢", level:75, cat:"BACKEND",   desc:"Express · REST APIs · RSS & Proxy Services" },
+  { name:"Java",             icon:"☕", level:82, cat:"BACKEND",   desc:"OOP · Recursion · DSA & Problem Solving" },
+  { name:"C & C++",          icon:"⚙️", level:74, cat:"BACKEND",   desc:"Object-Oriented Design · Memory & Core Systems" },
+  { name:"SQL & MongoDB",    icon:"🗄️", level:76, cat:"DATABASE",  desc:"MySQL · SQLite · SQLAlchemy · NoSQL Document Stores" },
+  { name:"AWS Cloud",        icon:"☁️", level:72, cat:"AI/CLOUD",  desc:"S3 Cross-Region Replication · CloudFormation · Lambda · Route 53" },
+  { name:"Artificial Intel", icon:"🤖", level:76, cat:"AI/CLOUD",  desc:"Random Forest · Gemini API · Pathfinding (A* / BFS)" },
+  { name:"Data Viz & BI",    icon:"📈", level:74, cat:"AI/CLOUD",  desc:"Power BI · Tableau · Recharts · Analytics" },
+  { name:"Git & CI/CD",      icon:"🐙", level:82, cat:"TOOLS",     desc:"Git · GitHub · CI/CD Pipelines · Vercel" },
+  { name:"Microsoft Office", icon:"📊", level:85, cat:"TOOLS",     desc:"Word · Excel · PowerPoint — Documentation & Reports" },
 ];
 
 const CATS: { id: Cat; label: string }[] = [
@@ -52,7 +55,7 @@ export default function Skills() {
     : SKILLS.filter((s) => s.cat === active);
 
   return (
-    <section id="skills" className="relative py-36 overflow-hidden">
+    <section id="skills" className="relative py-24 md:py-32 overflow-hidden">
       <div className="absolute inset-0" style={{ background: "var(--gba-dark)" }}>
         <div className="noise-overlay" />
         <div className="absolute bottom-0 right-0 pointer-events-none"
@@ -66,13 +69,13 @@ export default function Skills() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-14 md:mb-16"
         >
           <span className="section-tag">{isPro ? "// TECHNICAL SKILLS" : "// INVENTORY"}</span>
-          <h2 className="font-pixel text-2xl md:text-3xl text-white mt-4">
+          <h2 className="font-pixel text-2xl sm:text-3xl md:text-4xl text-white mt-3">
             {isPro ? "SKILLS & " : "SKILL "}<span className="gradient-text-cyan-purple">{isPro ? "EXPERTISE" : "LOADOUT"}</span>
           </h2>
-          <p className="font-body text-base text-gba-text-dim mt-5 max-w-lg mx-auto">
+          <p className="font-body text-base sm:text-lg text-gba-text-dim mt-5 max-w-xl mx-auto">
             {isPro
               ? "Technologies, tools, and frameworks I work with — organized by category."
               : "Select a category to filter your inventory. Hover an item to inspect stats."}
@@ -84,14 +87,14 @@ export default function Skills() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-3 mb-14"
+          className="flex flex-wrap justify-center gap-3 mb-12"
         >
           {CATS.map((c) => (
             <button
               key={c.id}
               id={`skill-filter-${c.id.toLowerCase().replace("/","")}`}
               onClick={() => setActive(c.id)}
-              className={`font-pixel text-[7px] px-5 py-3 border transition-all duration-200 ${
+              className={`font-pixel text-[10px] sm:text-[11px] px-5 py-3 border transition-all duration-200 cursor-pointer ${
                 active === c.id
                   ? "border-gba-cyan text-gba-cyan"
                   : "border-gba-border text-gba-text-dim hover:border-gba-purple hover:text-gba-text"
@@ -116,71 +119,75 @@ export default function Skills() {
         </motion.div>
 
         {/* ── Skills Grid ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filtered.map((skill, i) => (
             <motion.div
               key={skill.name}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.06 }}
-              className="inventory-item group relative"
+              transition={{ delay: i * 0.05 }}
+              className="inventory-item group relative h-full"
               style={isPro ? {
                 borderLeft: `4px solid ${CAT_COLOR[skill.cat]}`,
                 background: "#ffffff",
               } : {}}
             >
-              <div className="p-6 flex flex-col items-center text-center">
-                {/* Icon */}
-                <div className="text-4xl mb-4">{skill.icon}</div>
+              <div className="p-6 flex flex-col items-center justify-between text-center h-full">
+                <div className="w-full flex flex-col items-center">
+                  {/* Icon */}
+                  <div className="text-4xl mb-4">{skill.icon}</div>
 
-                {/* Name */}
-                <p className="font-pixel text-[8px] text-white mb-1 leading-snug"
-                  style={isPro ? { color: "#0f172a" } : {}}>
-                  {skill.name}
-                </p>
+                  {/* Name */}
+                  <p className="font-pixel text-[11px] sm:text-xs text-white mb-2 leading-snug"
+                    style={isPro ? { color: "#0f172a" } : {}}>
+                    {skill.name}
+                  </p>
 
-                {/* Category chip — pro mode only */}
-                {isPro && (
-                  <span
-                    className="mt-1 mb-3 font-pixel text-[6px] px-2 py-0.5"
-                    style={{
-                      background: `${CAT_COLOR[skill.cat]}15`,
-                      color: CAT_COLOR[skill.cat],
-                      borderRadius: "4px",
-                      border: `1px solid ${CAT_COLOR[skill.cat]}40`,
-                    }}
-                  >
-                    {skill.cat}
-                  </span>
-                )}
-
-                {/* Level bar */}
-                <div className="flex items-center gap-3 w-full mt-2 mb-3">
-                  <div className="flex-1 stat-bar-track" style={{ height: "6px" }}>
-                    <div
-                      className="stat-bar-fill"
+                  {/* Category chip — pro mode only */}
+                  {isPro && (
+                    <span
+                      className="mb-3 font-pixel text-[9px] px-2.5 py-0.5"
                       style={{
-                        width: `${skill.level}%`,
-                        background: isPro
-                          ? `linear-gradient(90deg, ${CAT_COLOR[skill.cat]}, ${CAT_COLOR[skill.cat]}bb)`
-                          : "linear-gradient(90deg, var(--gba-cyan), var(--gba-purple))",
+                        background: `${CAT_COLOR[skill.cat]}15`,
+                        color: CAT_COLOR[skill.cat],
+                        borderRadius: "4px",
+                        border: `1px solid ${CAT_COLOR[skill.cat]}40`,
                       }}
-                    />
-                  </div>
-                  <span
-                    className="font-pixel text-[6px] text-gba-text-dim flex-shrink-0"
-                    style={isPro ? { color: "#475569", fontWeight: 700 } : {}}
-                  >
-                    {skill.level}%
-                  </span>
+                    >
+                      {skill.cat}
+                    </span>
+                  )}
                 </div>
 
-                {/* Desc */}
-                <p className="font-body text-xs text-gba-text-dim leading-relaxed text-center"
-                  style={isPro ? { color: "#475569" } : {}}>
-                  {skill.desc}
-                </p>
+                <div className="w-full mt-2">
+                  {/* Level bar */}
+                  <div className="flex items-center gap-3 w-full mb-3">
+                    <div className="flex-1 stat-bar-track" style={{ height: "7px" }}>
+                      <div
+                        className="stat-bar-fill"
+                        style={{
+                          width: `${skill.level}%`,
+                          background: isPro
+                            ? `linear-gradient(90deg, ${CAT_COLOR[skill.cat]}, ${CAT_COLOR[skill.cat]}bb)`
+                            : "linear-gradient(90deg, var(--gba-cyan), var(--gba-purple))",
+                        }}
+                      />
+                    </div>
+                    <span
+                      className="font-pixel text-[9px] sm:text-[10px] text-gba-text-dim flex-shrink-0"
+                      style={isPro ? { color: "#475569", fontWeight: 700 } : {}}
+                    >
+                      {skill.level}%
+                    </span>
+                  </div>
+
+                  {/* Desc */}
+                  <p className="font-body text-sm text-gba-text-dim leading-relaxed text-center"
+                    style={isPro ? { color: "#475569" } : {}}>
+                    {skill.desc}
+                  </p>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -192,13 +199,13 @@ export default function Skills() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="mt-14 p-7 rounded-2xl text-center"
+            className="mt-12 p-7 rounded-2xl text-center"
             style={{ background: "#ffffff", border: "1px solid #94a3b8", boxShadow: "0 4px 16px rgba(0,0,0,0.08)" }}
           >
-            <p className="font-pixel text-[9px] mb-2" style={{ color: "#1d4ed8", textAlign: "center" }}>
-              ACTIVELY LEARNING & GROWING
+            <p className="font-pixel text-xs mb-2" style={{ color: "#1d4ed8", textAlign: "center" }}>
+              ACTIVELY LEARNING &amp; GROWING
             </p>
-            <p className="font-body text-sm" style={{ color: "#475569", textAlign: "center" }}>
+            <p className="font-body text-base" style={{ color: "#475569", textAlign: "center" }}>
               Fast learner with a project-first approach — every skill above was applied in at least one real project.
               Currently expanding into AI/ML, cloud computing, and system design.
             </p>
